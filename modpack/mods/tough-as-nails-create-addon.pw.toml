@@ -1,0 +1,12 @@
+name = "Tough As Nails Create Addon"
+filename = "tanca-0.0.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "92a905273db365013aa285794cd003c4c85a396edbace84467b880e13cb9bbfc0756b6f03bb7cbda5823ebed936429ba70c2930a0bef3245881850e5eb0bcb5e"
+url = "https://cdn.modrinth.com/data/YaauRYg6/versions/i2q2n9pG/tanca-0.0.5.jar"
+
+[update.modrinth]
+mod-id = "YaauRYg6"
+version = "i2q2n9pG"

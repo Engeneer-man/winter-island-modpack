@@ -1,0 +1,44 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="bellknight"
+version="0.3.0"
+displayName="Bell Knight"
+description="Bell Knight and Candle Warrior with equipped melee weapons."
+
+[[dependencies.bellknight]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.bellknight]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.bellknight]]
+modId="geckolib"
+type="required"
+versionRange="[4.9.6,5)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.bellknight]]
+modId="bettercombat"
+type="required"
+versionRange="[2.4.0,3)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.bellknight]]
+modId="better_mob_combat_reimagined"
+type="required"
+versionRange="[1.1.24,2)"
+ordering="AFTER"
+side="BOTH"

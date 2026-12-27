@@ -1,0 +1,2442 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "geckolib_model",
+    "box_uv": false
+  },
+  "name": "candle_warrior_red",
+  "model_identifier": "candle_warrior",
+  "visible_box": [
+    4,
+    3,
+    1
+  ],
+  "variable_placeholders": "",
+  "multi_file_ruleset": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "geckolib_modid": "bellknight",
+  "geckolib_filepath_cache": {},
+  "resolution": {
+    "width": 64,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "coat",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2,
+        1.75,
+        -1.625
+      ],
+      "to": [
+        2,
+        5.55,
+        1.625
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        3.65,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            30,
+            6,
+            38,
+            14
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            6,
+            30,
+            14
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            44,
+            6,
+            52,
+            14
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            38,
+            6,
+            44,
+            14
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            38,
+            6,
+            30,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            46,
+            0,
+            38,
+            6
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1015d505-b9fd-843a-597e-572ff85cae38"
+    },
+    {
+      "name": "collar",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -3.125,
+        5.5,
+        -3.125
+      ],
+      "to": [
+        3.125,
+        6.25,
+        3.125
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        5.875,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            22,
+            12,
+            24
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            22,
+            6,
+            24
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            22,
+            24,
+            24
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            22,
+            18,
+            24
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            22,
+            6,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            16,
+            12,
+            22
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d0988482-e359-a587-d6e7-b3901df3e9eb"
+    },
+    {
+      "name": "face",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.625,
+        6.25,
+        -2.625
+      ],
+      "to": [
+        2.625,
+        7.25,
+        2.625
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        6.75,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            15,
+            35,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            35,
+            16,
+            40,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            40,
+            16,
+            45,
+            17
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            40,
+            16,
+            35,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            45,
+            17,
+            40,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            45,
+            16,
+            40,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f360736c-c810-299c-4958-56bbcb16bcd7"
+    },
+    {
+      "name": "hat_band",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -3.0625,
+        7.25,
+        -3.0625
+      ],
+      "to": [
+        3.0625,
+        8,
+        3.0625
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        7.625,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            30,
+            12,
+            32
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            18,
+            30,
+            12,
+            32
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            30,
+            24,
+            32
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            30,
+            18,
+            32
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            30,
+            6,
+            24
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            24,
+            12,
+            30
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8b102901-22c7-932c-e85d-0f760cf36825"
+    },
+    {
+      "name": "peak",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.8125,
+        7.205,
+        -4.225
+      ],
+      "to": [
+        2.8125,
+        7.475,
+        -2.835
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        -8,
+        0,
+        0
+      ],
+      "origin": [
+        0,
+        7.34,
+        -2.945
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            19,
+            30,
+            20
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            24,
+            19,
+            25,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            24,
+            22,
+            30,
+            23
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            29,
+            19,
+            30,
+            20
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            22,
+            24,
+            20
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            30,
+            22,
+            24,
+            23
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ec2d571c-cc08-d86a-8c72-094cc8b9f919"
+    },
+    {
+      "name": "wax",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -3,
+        8,
+        -3
+      ],
+      "to": [
+        3,
+        18,
+        3
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        13,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            6,
+            12,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            6,
+            6,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            18,
+            6,
+            24,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12,
+            6,
+            18,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12,
+            6,
+            6,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            18,
+            0,
+            12,
+            6
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "941514fe-3e3d-9e47-0d04-16e88c116bd1"
+    },
+    {
+      "name": "wick",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.25,
+        17.97,
+        -0.25
+      ],
+      "to": [
+        0.25,
+        19.13,
+        0.25
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        18.55,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            62,
+            1,
+            63,
+            4
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            62,
+            1,
+            63,
+            4
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            62,
+            1,
+            63,
+            4
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            62,
+            1,
+            63,
+            4
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            63,
+            4,
+            62,
+            1
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            1,
+            62,
+            4
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ef819f42-a720-2428-38c8-b9764af0f781"
+    },
+    {
+      "name": "flame_card",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.75,
+        19,
+        -0.03125
+      ],
+      "to": [
+        1.75,
+        23,
+        0.03125
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        21,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            54,
+            1,
+            61,
+            9
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            63,
+            0,
+            64,
+            1
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            61,
+            1,
+            54,
+            9
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            63,
+            0,
+            64,
+            1
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            64,
+            1,
+            63,
+            0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            64,
+            0,
+            63,
+            1
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d95416b0-5f2a-05b6-4898-7afde75a2690"
+    },
+    {
+      "name": "right_fist",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.16,
+        2.02,
+        -2.46
+      ],
+      "to": [
+        4.68,
+        3.52,
+        -0.94
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        -9,
+        0,
+        -17
+      ],
+      "origin": [
+        3.92,
+        2.77,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            32,
+            20,
+            34,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            20,
+            36,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            20,
+            38,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            20,
+            38,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            34,
+            24,
+            32,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            22,
+            34,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "af04a8c0-b4c4-b745-b782-0c22b3c2e891"
+    },
+    {
+      "name": "grip",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.71,
+        1.495,
+        -1.91
+      ],
+      "to": [
+        4.13,
+        3.935,
+        -1.49
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        3.92,
+        2.715,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            49,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            49,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            49,
+            16,
+            50,
+            19
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            50,
+            19,
+            49,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            50,
+            16,
+            49,
+            19
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b9d2cae5-1bd9-b28c-3e6a-d89061917518"
+    },
+    {
+      "name": "pommel",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.6,
+        1.365,
+        -2.01
+      ],
+      "to": [
+        4.24,
+        1.705,
+        -1.39
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        3.92,
+        1.535,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            50,
+            16,
+            52,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            50,
+            16,
+            52,
+            18
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            50,
+            16,
+            52,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            50,
+            16,
+            52,
+            18
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            52,
+            18,
+            50,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            52,
+            16,
+            50,
+            18
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6519839f-7199-1533-56b9-1302fcc24706"
+    },
+    {
+      "name": "guard_top",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.13,
+        3.62,
+        -2.105
+      ],
+      "to": [
+        5.39,
+        3.97,
+        -1.295
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        4.26,
+        3.795,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            53,
+            16,
+            58,
+            18
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            53,
+            20,
+            55,
+            21
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            58,
+            16,
+            53,
+            18
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            53,
+            20,
+            55,
+            21
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            58,
+            19,
+            53,
+            18
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            58,
+            19,
+            53,
+            20
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8e34094d-fcb7-afa6-0530-23b469766e46"
+    },
+    {
+      "name": "guard_bow",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.11,
+        1.78,
+        -1.945
+      ],
+      "to": [
+        5.41,
+        3.76,
+        -1.455
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        5.26,
+        2.77,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            59,
+            16,
+            60,
+            20
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            59,
+            16,
+            60,
+            20
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            59,
+            16,
+            60,
+            20
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            59,
+            16,
+            60,
+            20
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            60,
+            20,
+            59,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            60,
+            16,
+            59,
+            20
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "95b14316-bec7-e297-91e9-46c1983de994"
+    },
+    {
+      "name": "guard_base",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.94,
+        1.54,
+        -1.945
+      ],
+      "to": [
+        5.4,
+        1.84,
+        -1.455
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        4.67,
+        1.69,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            60,
+            16,
+            63,
+            17
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            60,
+            16,
+            63,
+            17
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            60,
+            16,
+            63,
+            17
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            16,
+            63,
+            17
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            63,
+            17,
+            60,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            63,
+            16,
+            60,
+            17
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fd03235e-2181-53fe-cfc3-b186302b4d7e"
+    },
+    {
+      "name": "blade_forte",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.55,
+        3.9175,
+        -1.845
+      ],
+      "to": [
+        4.29,
+        8.1925,
+        -1.555
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        3.92,
+        6.055,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            49,
+            22,
+            51,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            58,
+            22,
+            59,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            51,
+            22,
+            49,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            22,
+            61,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            59,
+            23,
+            58,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            61,
+            25,
+            60,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fc001c07-a0a6-b9c4-f03d-741939f7731d"
+    },
+    {
+      "name": "blade_middle",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.31,
+        8.129491,
+        -1.8325
+      ],
+      "to": [
+        3.99,
+        12.240509,
+        -1.5675
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        0,
+        0,
+        7.631891
+      ],
+      "origin": [
+        3.65,
+        10.185,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            52,
+            22,
+            54,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            58,
+            22,
+            59,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            54,
+            22,
+            52,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            22,
+            61,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            59,
+            23,
+            58,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            61,
+            25,
+            60,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1d434eff-3ec7-7464-fa99-992fbfb3ba00"
+    },
+    {
+      "name": "blade_tip",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": false,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.615,
+        12.101372,
+        -1.815
+      ],
+      "to": [
+        3.035,
+        16.268628,
+        -1.585
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        0,
+        0,
+        15.620831
+      ],
+      "origin": [
+        2.825,
+        14.185,
+        -1.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            55,
+            22,
+            57,
+            26
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            58,
+            22,
+            59,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            57,
+            22,
+            55,
+            26
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            60,
+            22,
+            61,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            59,
+            23,
+            58,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            61,
+            25,
+            60,
+            26
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6ea58191-563c-7a55-9b78-bc122d537f3e"
+    },
+    {
+      "name": "shoe",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.55,
+        0,
+        -2.16
+      ],
+      "to": [
+        2.65,
+        0.81,
+        1.12
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        1.6,
+        0.405,
+        -0.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            28,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            28,
+            28,
+            31,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            28,
+            28,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            28,
+            34,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            26,
+            28,
+            24,
+            25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            25,
+            26,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5ad61099-c2fb-d3e1-80b9-d4c6d87504a8"
+    },
+    {
+      "name": "cuff",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0.68,
+        0.79,
+        -0.4
+      ],
+      "to": [
+        2.52,
+        1.09,
+        1.1
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        1.6,
+        0.94,
+        0.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            24,
+            28,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            32,
+            25,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            26,
+            28,
+            28,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            32,
+            25,
+            34,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            27,
+            30,
+            25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            28,
+            25,
+            26,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b20ffeec-56fa-6517-eb73-3d14fbb571d4"
+    },
+    {
+      "name": "left_fist",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -4.72,
+        1.73,
+        -1.17
+      ],
+      "to": [
+        -3.2,
+        3.23,
+        0.35
+      ],
+      "autouv": 0,
+      "color": 9,
+      "rotation": [
+        0,
+        6,
+        6
+      ],
+      "origin": [
+        -3.96,
+        2.48,
+        -0.41
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            34,
+            20,
+            32,
+            22
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            38,
+            20,
+            36,
+            22
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            36,
+            20,
+            38,
+            22
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            36,
+            20,
+            34,
+            22
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            32,
+            24,
+            34,
+            22
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            36,
+            22,
+            34,
+            24
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ade09550-b9bb-bee4-8311-43eb066ce118"
+    },
+    {
+      "name": "shoe",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.65,
+        0,
+        -2.16
+      ],
+      "to": [
+        -0.55,
+        0.81,
+        1.12
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        -1.6,
+        0.405,
+        -0.52
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            28,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            28,
+            31,
+            29
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            28,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            31,
+            28,
+            28,
+            29
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            24,
+            28,
+            26,
+            25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            25,
+            28,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5abc9554-abb4-b3b0-56d9-0d3ad84efd8d"
+    },
+    {
+      "name": "cuff",
+      "box_uv": false,
+      "render_order": "default",
+      "locked": false,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -2.52,
+        0.79,
+        -0.4
+      ],
+      "to": [
+        -0.68,
+        1.09,
+        1.1
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        -1.6,
+        0.94,
+        0.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            26,
+            28,
+            24,
+            29
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            34,
+            25,
+            32,
+            26
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            28,
+            28,
+            26,
+            29
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            34,
+            25,
+            32,
+            26
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            30,
+            27,
+            32,
+            25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            26,
+            25,
+            28,
+            28
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "de750cb5-c8df-b61b-5a8c-a79635d7aa91"
+    }
+  ],
+  "groups": [
+    {
+      "name": "root",
+      "uuid": "6d924daf-be3c-e342-94dc-a5e7d92ea36d",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "torso",
+      "uuid": "2fa7d7fa-7391-1695-7dff-697cb76b6440",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        1.625,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "head",
+      "uuid": "f7eb16dc-4ea2-d430-b9d6-5ac0b627b7ab",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        5.55,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "flame",
+      "uuid": "5515dbfd-af31-e9d2-9885-01132a0fed50",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        0,
+        19,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "right_arm",
+      "uuid": "54130575-dbed-957c-c783-d6e2ab7a8284",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        2,
+        5.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "bipedHandRight",
+      "uuid": "9607261a-a989-b8fe-0a0e-be6a3ec3c74b",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        3.92,
+        2.77,
+        -1.7
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "sabre_preview",
+      "uuid": "e71ad9b7-bb10-4f0d-5ce2-63c307a15872",
+      "export": false,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        3.92,
+        2.77,
+        -1.7
+      ],
+      "rotation": [
+        -9,
+        0,
+        -17
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "right_leg",
+      "uuid": "58591eb3-408e-b083-b048-9907d4048b18",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        1.3,
+        1.9,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "right_foot",
+      "uuid": "3441be8d-564c-5bb9-d373-8127b2699955",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        1.6,
+        0.8,
+        0.19
+      ],
+      "rotation": [
+        0,
+        -24,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "left_arm",
+      "uuid": "da7d39a6-c4ad-4546-9118-afdf7b4ed945",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        -2,
+        5.05,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "bipedHandLeft",
+      "uuid": "3294bf99-01dc-e36c-66be-94684ca9ae6c",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        -3.96,
+        2.48,
+        -0.41
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "left_leg",
+      "uuid": "0f6f4c92-4a0d-933b-c891-33798b8107ba",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        -1.3,
+        1.9,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    },
+    {
+      "name": "left_foot",
+      "uuid": "a9868ae9-bbf1-49d7-a845-75961afea611",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "_static": {
+        "properties": {},
+        "temp_data": {}
+      },
+      "origin": [
+        -1.6,
+        0.8,
+        0.19
+      ],
+      "rotation": [
+        0,
+        24,
+        0
+      ],
+      "color": 9,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": false,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "6d924daf-be3c-e342-94dc-a5e7d92ea36d",
+      "isOpen": false,
+      "children": [
+        {
+          "uuid": "2fa7d7fa-7391-1695-7dff-697cb76b6440",
+          "isOpen": false,
+          "children": [
+            "1015d505-b9fd-843a-597e-572ff85cae38",
+            {
+              "uuid": "f7eb16dc-4ea2-d430-b9d6-5ac0b627b7ab",
+              "isOpen": false,
+              "children": [
+                "d0988482-e359-a587-d6e7-b3901df3e9eb",
+                "f360736c-c810-299c-4958-56bbcb16bcd7",
+                "8b102901-22c7-932c-e85d-0f760cf36825",
+                "ec2d571c-cc08-d86a-8c72-094cc8b9f919",
+                "941514fe-3e3d-9e47-0d04-16e88c116bd1",
+                "ef819f42-a720-2428-38c8-b9764af0f781",
+                {
+                  "uuid": "5515dbfd-af31-e9d2-9885-01132a0fed50",
+                  "isOpen": false,
+                  "children": [
+                    "d95416b0-5f2a-05b6-4898-7afde75a2690"
+                  ]
+                }
+              ]
+            },
+            {
+              "uuid": "54130575-dbed-957c-c783-d6e2ab7a8284",
+              "isOpen": false,
+              "children": [
+                {
+                  "uuid": "9607261a-a989-b8fe-0a0e-be6a3ec3c74b",
+                  "isOpen": false,
+                  "children": [
+                    "af04a8c0-b4c4-b745-b782-0c22b3c2e891",
+                    {
+                      "uuid": "e71ad9b7-bb10-4f0d-5ce2-63c307a15872",
+                      "isOpen": false,
+                      "children": [
+                        "b9d2cae5-1bd9-b28c-3e6a-d89061917518",
+                        "6519839f-7199-1533-56b9-1302fcc24706",
+                        "8e34094d-fcb7-afa6-0530-23b469766e46",
+                        "95b14316-bec7-e297-91e9-46c1983de994",
+                        "fd03235e-2181-53fe-cfc3-b186302b4d7e",
+                        "fc001c07-a0a6-b9c4-f03d-741939f7731d",
+                        "1d434eff-3ec7-7464-fa99-992fbfb3ba00",
+                        "6ea58191-563c-7a55-9b78-bc122d537f3e"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "uuid": "da7d39a6-c4ad-4546-9118-afdf7b4ed945",
+              "isOpen": false,
+              "children": [
+                {
+                  "uuid": "3294bf99-01dc-e36c-66be-94684ca9ae6c",
+                  "isOpen": false,
+                  "children": [
+                    "ade09550-b9bb-bee4-8311-43eb066ce118"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "58591eb3-408e-b083-b048-9907d4048b18",
+          "isOpen": false,
+          "children": [
+            {
+              "uuid": "3441be8d-564c-5bb9-d373-8127b2699955",
+              "isOpen": false,
+              "children": [
+                "5ad61099-c2fb-d3e1-80b9-d4c6d87504a8",
+                "b20ffeec-56fa-6517-eb73-3d14fbb571d4"
+              ]
+            }
+          ]
+        },
+        {
+          "uuid": "0f6f4c92-4a0d-933b-c891-33798b8107ba",
+          "isOpen": false,
+          "children": [
+            {
+              "uuid": "a9868ae9-bbf1-49d7-a845-75961afea611",
+              "isOpen": false,
+              "children": [
+                "5abc9554-abb4-b3b0-56d9-0d3ad84efd8d",
+                "de750cb5-c8df-b61b-5a8c-a79635d7aa91"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "candle_warrior_red.png",
+      "folder": "entity",
+      "namespace": "bellknight",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 32,
+      "uv_width": 64,
+      "uv_height": 32,
+      "particle": false,
+      "use_as_default": false,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "ee36b3b2-83ab-2e7e-177a-d4cd5439ab06",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAAH1ElEQVR4AcyYf4xUVxXHzxuB3YFW9ldZd5cfwmzZ6iq4IC0RTNoSLZWVaFpajY1ijE3V+CPRtEljo1WDAaPR/qNRm5gmptLSSGiVNGhTk9aoSBu28qPAYAvL0qXLztCyLMu2vN7PmTlv7zzezM5ullAy33fO+d5zz3vnvHvPu0tKyvwLzx0IFRfzYQiK9rmXHgqTUCZMWfprzdeFlbCmcXFYCWUDT3CgbAE0znCfSN/TBaArKTJ44ngJivSERPv0t8v629jiaSlJQtmJCQPhPVeFCbTcuaJN+fIFqG0RGR6Q4Vy/Al3gkqJNkmtPKEISN8nw0bTwlzWabEQ4ZV//RXcVKV8AHS687aJ6WQQJ+5jym1w3KtJee0nYs6PvUa58Ac6fFEk3SduKtZKub1Zd4HTa1F3mzxTxMXWRi5FIviMj8VXwysneAI/yBWA03SpSv1yk9RZXAKfDOTS0zRMfjpr079g5ER9+oENvXZQk+D6V9CjpuXfqKohsb1JKO32xw0e66/rqU9uiwr+kM5+QJERzY7HKdXo/pumrdzwmAHvTrq2JDdCaYlVxi29fam4XWXO/yLpOiTfFlHjdPdL9pY6e28MzFWD+Jgd7CrxdzS6O+/vb123Z39RWK4DEF81rFDDrwR+r3LjzUVm66YcKdB9+LF+3x9C37Za+ZB4vUBSBlUBPKDB6dQUYUIXkh/v2FXSSIAGSd7ry2Iy6L4MKfOEalrhO6YqAzgC203WOsy3RuMzU1wpwLjLvqb/I9UszqPLsqjXSuPkBeWLHP9W+bf3HpKurQ3UuFAhQMBCPiw8IvjOie1xGtmGKyt6tEvEFVlJ85lR3+51mN5zd5fZ7k34C4RlPt3ZGtnLOB190gI8m7IpFIfWTqQPuHIGsAJJvaqiTgcG8HO9eJ7f/bYN6U4Tn1t+hhUAaHulaoxxFAPP/9JgASfgXXPtCEKTvC4JUpiCdHXdLKWEP7oySxEiU5B3v/3wfTbg4SCGi5ItckrAH9pPnzWdz5+XFDU9GU3i7FAJpJDocKwRQBEBMYH7VSi2APnh8hvsE6puP8SW+bjvom4/5mMkYD2W48fm/C+CB/eR582wHYHPHkxQBUARATDDevPi4FkBJl4xKLr6OXYRuj6JereChDEePn9bly9u2ZY/ux+r67XzfvES3T6YNUARAEYDx1cqxAsRnxIvAiuBAFPPzt4Ovmxt71sA+HvrBA0IS/9mbFXj8WPqGX6w7pOP4+DjiTm4+/DF04gLiTQRRAVjaoGQyRQCQTtq4L01XF/d3gy/Rv9t7OEjCDcu6lN9w6HDgI8kX7tf9BwMfcEngnhNByv6ys0kk5EN5L3n84fBBAjhDnL9qVl04ffrMcYEfsS434vFTc9f+LAAzP/ytwEd69kEBcvEfAtIjfxSwe9vv5OjOH5UAjhjAj4FtN6yZMUMunHlIkAazzaepvjmkEIa4bbz5m1y5anUYHvt6+L8tTfpXH3o4tF258L83hLknMgXe6Wabb7QFLFiJPOVOgA753U/Lvmeykn+1cGg6fOgt8VEyp5JxcEvpaMw+f2GkZBz77FA+iKPEyRn17hzBM/JMzhR0OfBTlTzziewZaJE5yyX46L+D+tuywYfuHdCDUuUCuGklAZzNb++REKHwdSVil5ELF/StQ1/98VMIgUMxmxUBVzujBjpC3I4GYkrOHaJI6rO/z2tSOuySrVv7c6lbcYt03lw4ZWphdHDsMm4Bxlwnp6286avS3tktXau+pECft+hmib/V0dFzwUCuv+RtY1dz1389/9xY4m7CsztPyz53Qtz+7Y0F+ZuXHSsSrQS1CpeqCtCWmS2gboE7Irt5S9vH7ufrbuiS34lXs/LGmbwgQX/f/2V4KBf53ff9e8ONX/lieOunuxXoIHKYhPKZezr0eVkRLHUkYdCRPlK+cYnOMnJLiGVkyeNz7eJp4gOuHNoWZOS9s+siNLculPSs+si9/+Rr0n9qUG2WMjpQYpIX2+fVTE/RDemM2jldJ1XpuqW45qcBGj+pggv94MZbG3VPsSI6P3eH6lScGHRbnU8cFwP7pT275PD+Z0owOHCUcIrly5bIkqUfVJ3LziefCgB6tRh8Mwwf/WuPNqYwHA13v/x6ok4880MHKTqndnjX6WkSABugWzfFZm8BdPYT4+jb3R5DGmc8vvnT+4Ohs30lgOPmoPfkKWEV8PaxJ4Ns34Ace6U3mnok6/47L7IKSu7sNFV8P4gU+4O9QRc1YN+1ba0sv/8DkvnCNSrXP7xSHuzpli//uVVWb56jWHh3jUo45gA/BrG5SSVs/smW4A8PPxLQyEAl30pjfb2FAlii+KInFYMxQ9keQOOiWfmAs4nVShoa4LACbJ41P8ZogMZPRlZKsj3ToiFZJShWKHRQtgAMTgWaW96XGGZuyxxhjLc/0T0fD/j5Ty0JfrXpbv00NVwdBNj4oK/ouEZ5k+bHOLjsBbBEuVk+dwah+OY3vhew/NW4gpfLXoA9L/RIz979wnF1YWaB2JJn2QO2BfJK1aBsAfh28832ATfRB7UlzjIHcZvGBz/RuFPln1rU0R2Cj1x/V+iDG9D0wIuPzxaA3tC0SN6fWSZIkE7X4yotc1eFgFgGbB18F19S1uVJLg4bO7BjqwCz8SMntYcLx9phJxXumKs80nH4XUmMd+93AAAA//+jxSaTAAAABklEQVQDAMYphmIcvZhiAAAAAElFTkSuQmCC"
+    }
+  ],
+  "geckolib_model_type": "Entity"
+}

@@ -1,0 +1,12 @@
+name = "Blue's Better Zombies"
+filename = "§3Blue's §fBetter Zombies §7v0.13.zip"
+side = "client"
+
+[download]
+hash-format = "sha512"
+hash = "09e669909390329be9ca4fb69186763258177e5998eb87a15c0df453b533d98cab65cbe08fd88bee5462190f9728476af361403bb40f80ae6f603212c426bb67"
+url = "https://cdn.modrinth.com/data/tDBJQuOZ/versions/KRNfJbQD/§3Blue%27s §fBetter Zombies §7v0.13.zip"
+
+[update.modrinth]
+mod-id = "tDBJQuOZ"
+version = "KRNfJbQD"

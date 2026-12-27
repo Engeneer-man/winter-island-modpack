@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Червлёная бронза · Примерка интерфейса</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:15px/1.5 system-ui,sans-serif;color:#efdfca;background:#171517;--gold:#ffcf80;--line:#574237}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 68% 44%,#3b2227,transparent 58%),#171517}
+main{width:min(1360px,100%);margin:auto;min-height:100dvh;display:grid;grid-template-columns:306px minmax(0,1fr);align-items:center;gap:40px;padding:24px 4vw}
+aside{padding:10px 0}
+.tag{color:#d6985d;font-size:12px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.tag img{width:34px;image-rendering:pixelated}
+h1{font:normal clamp(38px,3.8vw,56px)/1 Georgia,serif;color:#ffdfaa;letter-spacing:-.03em;margin:28px 0}
+nav{display:grid;gap:6px;margin:0 0 24px}
+button,label{cursor:pointer;touch-action:manipulation}
+button{color:#e7d5c7;background:#241e20;border:1px solid #4d3a33;text-align:left;display:flex;justify-content:space-between;align-items:center;font:inherit;padding:12px 16px}
+button span{font-size:12px;color:#cead8d}
+button:hover{border-color:var(--gold);background:#342626}
+button[aria-pressed=true]{color:#ffe8b7;border-color:#bf8048;background:#611526;box-shadow:inset 3px 0 #f7bc6d}
+button[aria-pressed=true] span{color:#fbd593}
+input{width:18px;height:18px;accent-color:var(--gold);margin:0}
+label{display:flex;gap:10px;align-items:center;padding:6px 0}
+dl{display:grid;grid-template-columns:1fr auto;margin:24px 0 14px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:#b9a497;gap:6px}
+dd{color:#ffdc99;margin:0;font-variant-numeric:tabular-nums}
+p{font-size:13px;color:#b9a497;margin:0}
+figure{margin:auto;min-width:0;max-width:100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:15px}
+canvas{display:block;cursor:crosshair;image-rendering:pixelated;max-width:100%;height:auto;filter:drop-shadow(0 15px 20px #0005);touch-action:pan-y}
+figcaption{min-height:24px;text-align:center;font-size:13px;letter-spacing:.03em;color:#e5c498;font-variant-numeric:tabular-nums}
+@media(max-width:820px){main{grid-template-columns:1fr;padding:20px;gap:16px;min-height:0}aside{padding:0}h1{font-size:34px;margin:14px 0}nav{grid-template-columns:1fr 1fr;margin:12px 0}button{padding:9px 10px}label{display:inline-flex;font-size:14px;margin:0 12px 0 0}dl{margin:10px 0;padding-top:10px;display:flex;gap:6px 10px;flex-wrap:wrap}p{display:none}figure{gap:10px}}
+</style>
+<main>
+<aside>
+<div class="tag"><img alt="" id="emblem">Java 1.21.1 · Эскиз 01</div>
+<h1>Червлёная бронза</h1>
+<nav id="tabs" aria-label="Меню"></nav>
+<label><input type="checkbox" id="items" checked>Предметы и подписи</label>
+<label><input type="checkbox" id="show">Сетка слотов</label>
+<dl><dt>Карта</dt><dd>256 × 256</dd><dt>Окно</dt><dd id="size"></dd><dt>Шаг сетки</dt><dd>18 px</dd></dl>
+<p>Наведи курсор на ячейку, чтобы увидеть её координаты. Отсчёт идёт от левого верхнего угла окна.</p>
+</aside>
+<figure><canvas id="art" width="880" height="830" aria-label="Предпросмотр игрового окна"></canvas><figcaption id="status"></figcaption></figure>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id);
+$('emblem').src=data.icon;
+const cv=$('art'),ctx=cv.getContext('2d');
+let selected=0,mode=0,point=null;
+for(const [id,scene] of data.scenes.entries()){
+ const btn=document.createElement('button');
+ btn.innerHTML=scene.label+'<span>0'+(id+1)+'</span>';
+ btn.onclick=()=>{selected=id;point=null;paint()};
+ $('tabs').appendChild(btn);
+ scene.images=[scene.raw,scene.sample].map(src=>{
+  const im=new Image();im.onload=()=>paint();im.src=src;return im;
+ });
+}
+function paint(){
+ const sc=data.scenes[selected],h=sc.h;
+ const space=cv.parentElement.clientWidth;
+ const limit=innerWidth<=820?space:Math.min(space,(innerHeight-100)*176/h);
+ const scale=Math.max(2,Math.min(6,Math.floor(limit/176)));
+ cv.width=176*scale;cv.height=h*scale;
+ ctx.imageSmoothingEnabled=false;
+ const image=sc.images[$('items').checked?1:0];
+ if(image.naturalWidth){
+  if($('items').checked)ctx.drawImage(image,0,0,cv.width,cv.height);
+  else if(h===167){
+   ctx.drawImage(image,0,0,176,71,0,0,cv.width,71*scale);
+   ctx.drawImage(image,0,126,176,96,0,71*scale,cv.width,96*scale);
+  }else ctx.drawImage(image,0,0,176,h,0,0,cv.width,cv.height);
+ }
+ for(let i=0;i<4;i++)$('tabs').children[i].setAttribute('aria-pressed',String(i===selected));
+ $('size').textContent='176 × '+h;
+ let status=sc.label+'   ·   '+sc.slots.length+' ячеек   ·   ×'+scale;
+ for(const [x,y,n] of sc.slots){
+   const hit=point&&point[0]>=x&&point[0]<x+n&&point[1]>=y&&point[1]<y+n;
+   if(hit||$('show').checked){
+     ctx.fillStyle=hit?'#fff39c33':'#58ffe90c';ctx.strokeStyle=hit?'#ffeb85':'#7cecefc9';
+     ctx.fillRect(x*scale,y*scale,n*scale,n*scale);
+     ctx.lineWidth=hit?2:1;
+     const w=ctx.lineWidth;
+     ctx.strokeRect(x*scale+w/2,y*scale+w/2,n*scale-w,n*scale-w);
+   }
+   if(hit)status='X '+x+'   ·   Y '+y+'   ·   '+n+' × '+n+' px';
+ }
+ $('status').textContent=status;
+}
+function hover(e){
+ const b=cv.getBoundingClientRect();point=[Math.floor((e.clientX-b.left)*176/b.width),Math.floor((e.clientY-b.top)*data.scenes[selected].h/b.height)];paint();
+}
+cv.addEventListener('pointermove',hover);cv.addEventListener('pointerdown',hover);
+cv.addEventListener('pointerleave',()=>{point=null;paint()});
+$('show').onchange=$('items').onchange=paint;
+window.addEventListener('resize',paint);paint();
+</script>
+</html>

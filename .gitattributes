@@ -1,0 +1,2 @@
+# Packwiz validates file hashes against the exact bytes in Git.
+modpack/** -text

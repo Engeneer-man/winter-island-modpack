@@ -1,0 +1,12 @@
+name = "Roka's Vintage"
+filename = "vintage-1.0.0-r.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "8b548dc3c2ac707b1437d63c35ca4ab4ab89e1bfc7750adceec1de8567e6ef4d3909fc7aa15bcdc66de0532b7008af369dc220a02aefe43b15503b2c522e168f"
+url = "https://cdn.modrinth.com/data/cRr9VAln/versions/EpwaGLJ9/vintage-1.0.0-r.jar"
+
+[update.modrinth]
+mod-id = "cRr9VAln"
+version = "EpwaGLJ9"
