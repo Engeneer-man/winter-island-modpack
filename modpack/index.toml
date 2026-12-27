@@ -1033,10 +1033,6 @@ file = "config/spark/tmp-client/about.txt"
 hash = "d7514c0ddb6ae8611a281527bf04ca6cbcea1fa21758534fdcd08ed0f51c19c0"
 
 [[files]]
-file = "config/spark/tmp/about.txt"
-hash = "d7514c0ddb6ae8611a281527bf04ca6cbcea1fa21758534fdcd08ed0f51c19c0"
-
-[[files]]
 file = "config/supplementaries-client.toml"
 hash = "6cdc1e654ec009f8aee1d01d85792d3455981faac8df0d84c9dad4f8bc3d5a82"
 
@@ -1182,6 +1178,11 @@ metafile = true
 [[files]]
 file = "mods/balm.pw.toml"
 hash = "2bbc6dc8b4a76f76d48fdd1f2ec3b7fffee2366a6a4577b401bceb85305563fd"
+metafile = true
+
+[[files]]
+file = "mods/bellknight.pw.toml"
+hash = "f99aeefd46f99d714578b04396c3e54a8d602d466ef76416e039110b8c552d8c"
 metafile = true
 
 [[files]]

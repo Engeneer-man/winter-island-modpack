@@ -45,7 +45,6 @@ final class CandleRenderer extends GeoEntityRenderer<CandleWarrior> {
                 // The fist has a fixed local rotation in addition to the animated hand pivot.
                 pose.mulPose(Axis.ZP.rotationDegrees(-17));
                 pose.mulPose(Axis.XP.rotationDegrees(-9));
-                pose.mulPose(Axis.YP.rotationDegrees(90));
                 String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
                 if (item.equals("born_in_chaos_v1:soul_cutlass")) {
                     pose.scale(.77F, .77F, .77F);

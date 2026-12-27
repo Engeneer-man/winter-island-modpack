@@ -1,11 +1,11 @@
 name = "Winter Island"
-version = "0.2.0"
+version = "0.3.0"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "c3311deda19f2620bb605df23e4b8da74aec3baca605d525c6d9673c9182b582"
+hash = "44a38efcb647bc66dd815ee7c19e6116aa8840dbade74e38588d3f502a7294ef"
 
 [versions]
 minecraft = "1.21.1"

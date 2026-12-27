@@ -1,6 +1,7 @@
 package bellknight;
 
 import bmc_re.better_mob_combat.api.MobCombatState;
+import bmc_re.better_mob_combat.logic.MobCombatLogic;
 import net.bettercombat.api.AttackHand;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -11,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
@@ -79,12 +81,48 @@ public final class CandleWarrior extends Monster implements GeoEntity {
 
     @Override protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        // BMC intercepts the vanilla melee goal. It owns range, cooldown, combo and damage.
-        goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.18, true));
+        goalSelector.addGoal(1, new FencingGoal());
         goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.7));
         goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8));
         goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    private final class FencingGoal extends MeleeAttackGoal {
+        FencingGoal() { super(CandleWarrior.this, 1.18, true); }
+
+        @Override protected void checkAndPerformAttack(LivingEntity victim) {
+            if (!MobCombatLogic.isEligible(CandleWarrior.this)) {
+                super.checkAndPerformAttack(victim);
+                return;
+            }
+            if (distanceToSqr(victim) > 16 || !hasLineOfSight(victim)) return;
+            // Stabs have a narrow cone. Aiming at the player's eyes pitches a small mob's
+            // weapon over the nearest face of the hitbox. Use BMC's tracing height instead.
+            var origin = getEyePosition().subtract(0, getBbHeight() * .15 * getScale(), 0);
+            var box = victim.getBoundingBox();
+            double dx = Mth.clamp(origin.x, box.minX, box.maxX) - origin.x;
+            double dz = Mth.clamp(origin.z, box.minZ, box.maxZ) - origin.z;
+            double dy = Mth.clamp(origin.y, box.minY, box.maxY) - origin.y;
+            double distance = Math.hypot(dx, dz);
+            if (distance < .01) {
+                dx = victim.getX() - getX();
+                dz = victim.getZ() - getZ();
+                distance = Math.hypot(dx, dz);
+            }
+            if (currentSwing == null) {
+                float yaw = (float)Math.toDegrees(Math.atan2(-dx, dz));
+                setYRot(yaw);
+                setYHeadRot(yaw);
+                setYBodyRot(yaw);
+                setXRot((float)-Math.toDegrees(Math.atan2(dy, distance)));
+            }
+            var look = getLookAngle();
+            getLookControl().setLookAt(getX()+look.x, getEyeY()+look.y, getZ()+look.z, 180, 180);
+            // Only BMC determines cooldown, collision, combo step, and damage.
+            if (!MobCombatLogic.isAttackBusy(CandleWarrior.this) && isWithinMeleeAttackRange(victim))
+                MobCombatLogic.beginAttack(CandleWarrior.this, victim);
+        }
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder data) {

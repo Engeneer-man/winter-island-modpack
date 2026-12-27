@@ -1,0 +1,8 @@
+name = "Bell Knight"
+filename = "bellknight-0.3.0-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha512"
+hash = "56e4def860803a6ae3da52bcdc193650ef0bdb67f7f32d3dda920fa80d8955887621925a409757d0b459ae150b77cab3fadc871576b35dfa040917066755343b"
+url = "https://github.com/Engeneer-man/winter-island-modpack/releases/download/v0.3.0/bellknight-0.3.0-neoforge-1.21.1.jar"

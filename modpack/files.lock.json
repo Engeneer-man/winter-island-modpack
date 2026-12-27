@@ -129,12 +129,27 @@
       }
     },
     {
-      "path": "mods/bellknight-0.2.0-neoforge-1.21.1.jar",
-      "enabled": true,
+      "path": "mods/bellknight-0.2.0-neoforge-1.21.1.jar.disabled",
+      "enabled": false,
       "sha256": "b95e7a351a16fb56ac2deb8c04ce546c484ed6fc5947ab77b8a43df6fba535d3",
+      "name": "Bell Knight",
+      "version": "0.2.0",
       "source": {
-        "provider": "local",
+        "provider": "github",
+        "url": "https://github.com/Engeneer-man/winter-island-modpack/releases/download/v0.2.0/bellknight-0.2.0-neoforge-1.21.1.jar",
         "path": "BellKnight/TestCharacter/dist/bellknight-0.2.0-neoforge-1.21.1.jar"
+      }
+    },
+    {
+      "path": "mods/bellknight-0.3.0-neoforge-1.21.1.jar",
+      "enabled": true,
+      "sha256": "42d369e504ea86e2358d72096f2e6310ccdb3340c289925f6a5df8ad6b2cb9f6",
+      "name": "Bell Knight",
+      "version": "0.3.0",
+      "source": {
+        "provider": "github",
+        "url": "https://github.com/Engeneer-man/winter-island-modpack/releases/download/v0.3.0/bellknight-0.3.0-neoforge-1.21.1.jar",
+        "path": "BellKnight/TestCharacter/dist/bellknight-0.3.0-neoforge-1.21.1.jar"
       }
     },
     {

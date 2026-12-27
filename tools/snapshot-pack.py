@@ -6,6 +6,8 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import stat
 import sys
 import tomllib
 from urllib.parse import urlsplit
@@ -21,9 +23,13 @@ BINARY_DIRS = ("mods", "resourcepacks", "shaderpacks")
 BINARY_SUFFIXES = {".jar", ".zip"}
 SKIP = {
     ".archive-unpack", ".git", ".index", ".mixin.out", ".qwen", "accounts.json",
-    "backups", "cache", "command_history.txt", "crash-reports", "dimensions",
-    "level.dat", "level.dat_old", "logs", "playerdata", "region", "saves",
-    "servers.dat", "session.lock", "usercache.json", "usernamecache.json",
+    "backups", "cache", "command_history.txt", "crash-reports", "logs",
+    "servers.dat", "temp", "tmp", "usercache.json", "usernamecache.json",
+}
+WORLD_PATHS = {
+    "dim-1", "dim1", "dimensions", "level.dat", "level.dat_new", "level.dat_old",
+    "playerdata", "poi", "region", "saves", "session.lock", "world",
+    "world_nether", "world_the_end",
 }
 SKIP_PATHS = {
     "config/ars_nouveau/search_index",
@@ -33,12 +39,19 @@ SKIP_PATHS = {
     "config/worldedit/sessions",
 }
 LOCAL_SOURCES = {
-    "mods/bellknight-0.1.0-neoforge-1.21.1.jar.disabled":
+    "mods/bellknight-0.1.0-neoforge-1.21.1.jar":
         "BellKnight/TestCharacter/dist/bellknight-0.1.0-neoforge-1.21.1.jar",
     "mods/bellknight-0.2.0-neoforge-1.21.1.jar":
         "BellKnight/TestCharacter/dist/bellknight-0.2.0-neoforge-1.21.1.jar",
+    "mods/bellknight-0.3.0-neoforge-1.21.1.jar":
+        "BellKnight/TestCharacter/dist/bellknight-0.3.0-neoforge-1.21.1.jar",
     "resourcepacks/Burgundy-Bronze-UI-1.21.1.zip":
         "WinterUI/Burgundy-Bronze-UI-1.21.1.zip",
+}
+RELEASE_BASE = "https://github.com/Engeneer-man/winter-island-modpack/releases/download"
+BELL_KNIGHT_RELEASES = {
+    "0.2.0": "cb975bdc2fdabbbd0e58dda2cde7552abedb9ceff4caff969e48c9ca980a4f3e509d5aa541dd7d7a2540881d74804da60c0688f0d1ad6be846eaed756d2a2c32",
+    "0.3.0": "56e4def860803a6ae3da52bcdc193650ef0bdb67f7f32d3dda920fa80d8955887621925a409757d0b459ae150b77cab3fadc871576b35dfa040917066755343b",
 }
 # Official Modrinth archives whose bytes were verified against the installed copies.
 PINNED_DOWNLOADS = {
@@ -64,13 +77,38 @@ def digest(path, algorithm="sha256"):
         return hashlib.file_digest(stream, algorithm).hexdigest()
 
 
+def is_link(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return False
+    attributes = getattr(info, "st_file_attributes", 0)
+    return stat.S_ISLNK(info.st_mode) or bool(attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
+def valid_pack_path(relative):
+    if not relative or re.search(r'[\\:*?"<>|\x00-\x1f]', relative):
+        return False
+    parts = relative.casefold().split("/")
+    return all(
+        part not in {"", ".", ".."} | WORLD_PATHS
+        and not part.endswith((".", " ", ".mca", ".mcr"))
+        for part in parts
+    )
+
+
 def public_file(path):
+    name = path.name.casefold()
     return (
-        not path.is_symlink()
-        and not getattr(path, "is_junction", lambda: False)()
-        and path.name.lower() not in SKIP
-        and not path.name.lower().endswith((".log", ".lock", ".mca", ".mcr"))
-        and not (path.is_dir() and (path / "level.dat").is_file())
+        not is_link(path)
+        and valid_pack_path(path.name)
+        and name not in SKIP
+        and not name.endswith((".log", ".lock", ".tmp"))
+        and not (
+            path.is_dir()
+            and any(child.name.casefold() in {"level.dat", "level.dat_old"}
+                    for child in path.iterdir())
+        )
     )
 
 
@@ -86,11 +124,15 @@ def iter_files(directory, game):
 
 def read_metadata(directory):
     result = {}
-    for path in sorted((directory / ".index").glob("*.pw.toml")):
+    if is_link(directory) or is_link(directory.parent):
+        raise ValueError(f"Metadata directory cannot be a link: {directory}")
+    for path in sorted(directory.glob("*.pw.toml")):
         if not public_file(path):
             continue
         entry = tomllib.loads(path.read_text(encoding="utf-8-sig"))
         filename = entry["filename"]
+        if "/" in filename or not valid_pack_path(filename):
+            raise ValueError(f"Invalid target filename in {path.name}")
         if filename in result:
             raise ValueError(f"Duplicate launcher metadata for {directory.name}/{filename}")
         result[filename] = (path.name, entry)
@@ -104,17 +146,24 @@ def source_metadata(entry, path):
         raise ValueError(f"Launcher metadata hash mismatch: {path.parent.name}/{path.name}")
 
     update = entry.get("update", {})
-    if download["mode"] == "url":
+    mode = download.get("mode", "url")
+    if mode == "url":
         url = urlsplit(download["url"])
-        if url.scheme != "https" or url.hostname != "cdn.modrinth.com" or url.username or url.query:
+        if url.scheme != "https" or url.query or url.fragment:
             raise ValueError(f"Review download URL: {path.parent.name}/{path.name}")
+        if url.netloc == "github.com" and re.fullmatch(r"/[^/]+/[^/]+/releases/download/[^/]+/[^/]+", url.path):
+            return {"provider": "github", "url": download["url"]}
+        if url.netloc != "cdn.modrinth.com" or not re.fullmatch(r"/data/[^/]+/versions/[^/]+/[^/]+", url.path):
+            raise ValueError(f"Use a pinned Modrinth CDN or GitHub Releases URL for {path.name}")
         if "modrinth" in update:
             ids = update["modrinth"]
             return {"provider": "modrinth", "project": ids["mod-id"],
                     "version": ids["version"], "url": download["url"]}
         return {"provider": "direct", "url": download["url"]}
-    if download["mode"] == "metadata:curseforge":
+    if mode == "metadata:curseforge":
         ids = update["curseforge"]
+        if any(type(ids[key]) is not int or ids[key] <= 0 for key in ("project-id", "file-id")):
+            raise ValueError(f"Invalid CurseForge project or file ID for {path.name}")
         return {"provider": "curseforge", "project": ids["project-id"],
                 "file": ids["file-id"]}
     raise ValueError(f"Unsupported download mode: {path.parent.name}/{path.name}")
@@ -159,7 +208,21 @@ def pinned_metadata(relative, filename):
     }
 
 
-def build_snapshot(instance):
+def bell_knight_metadata(filename, version, sha512):
+    return "bellknight.pw.toml", {
+        "filename": filename,
+        "name": "Bell Knight",
+        "side": "both",
+        "x-prismlauncher-version-number": version,
+        "download": {
+            "url": f"{RELEASE_BASE}/v{version}/{filename}",
+            "hash-format": "sha512",
+            "hash": sha512,
+        },
+    }
+
+
+def build_snapshot(instance, custom_metadata):
     components = json.loads((instance / "mmc-pack.json").read_text(encoding="utf-8"))
     versions = {component["uid"]: component["version"]
                 for component in components["components"]}
@@ -167,8 +230,8 @@ def build_snapshot(instance):
     game = instance / "minecraft"
     if not game.is_dir():
         game = instance / ".minecraft"
-    if not (game / "mods").is_dir():
-        raise ValueError("No Minecraft mods directory found")
+    if is_link(game) or not (game / "mods").is_dir():
+        raise ValueError("No local Minecraft mods directory found")
 
     result = {}
     metadata_paths = set()
@@ -197,7 +260,8 @@ def build_snapshot(instance):
 
     for folder in BINARY_DIRS:
         directory = game / folder
-        metadata = read_metadata(directory)
+        metadata = read_metadata(directory / ".index")
+        metadata.update(read_metadata(custom_metadata / folder))
         for path in iter_files(directory, game):
             relative = path.relative_to(game).as_posix()
             filename = path.name.removesuffix(".disabled")
@@ -212,6 +276,10 @@ def build_snapshot(instance):
             match = metadata.get(filename) if path.parent == directory else None
             if match is None and relative in PINNED_DOWNLOADS:
                 match = pinned_metadata(relative, filename)
+            if match is None and folder == "mods" and path.parent == directory:
+                release = re.fullmatch(r"bellknight-([\d.]+)-neoforge-1\.21\.1\.jar", filename)
+                if release and release[1] in BELL_KNIGHT_RELEASES:
+                    match = bell_knight_metadata(filename, release[1], BELL_KNIGHT_RELEASES[release[1]])
             if match:
                 metafile, entry = match
                 source = source_metadata(entry, path)
@@ -219,12 +287,21 @@ def build_snapshot(instance):
                 artifact["version"] = str(entry.get("x-prismlauncher-version-number", ""))
                 if enabled:
                     target = f"{folder}/{metafile}"
+                    if target in result:
+                        raise ValueError(f"Multiple enabled files use {target}")
                     metadata_paths.add(target)
                     result[target] = packwiz_metadata(entry, source)
-            elif relative in LOCAL_SOURCES:
-                local = LOCAL_SOURCES[relative]
+            elif folder == "mods" and enabled:
+                raise ValueError(
+                    f"Missing download metadata for enabled mod {relative}. "
+                    "Install the exact file through Prism or supply its pinned .pw.toml "
+                    "under tools/packwiz-pins/mods (or --metadata <directory>)."
+                )
+            local = LOCAL_SOURCES.get(relative.removesuffix(".disabled"))
+            if local:
                 candidate = ROOT / local
-                source = {"provider": "local"}
+                if source["provider"] == "manual":
+                    source["provider"] = "local"
                 if candidate.is_file() and digest(candidate) == sha256:
                     source["path"] = local
                     if folder == "resourcepacks":
@@ -250,8 +327,17 @@ def build_snapshot(instance):
     return versions, result
 
 
-def write_pack(instance, version, check):
-    versions, content = build_snapshot(instance)
+def output_path(relative):
+    if not valid_pack_path(relative):
+        raise ValueError(f"Unsafe snapshot path: {relative}")
+    path = PACK / relative
+    if is_link(path) or any(is_link(parent) for parent in path.parents if parent.is_relative_to(PACK)):
+        raise ValueError(f"Snapshot path must not use a symbolic link or junction: {relative}")
+    return path
+
+
+def write_pack(instance, version, custom_metadata, check):
+    versions, content = build_snapshot(instance, custom_metadata)
     index_hash = hashlib.sha256(content["index.toml"]).hexdigest()
     content["pack.toml"] = (
         'name = "Winter Island"\n'
@@ -263,13 +349,16 @@ def write_pack(instance, version, check):
         f'neoforge = {quote(versions["net.neoforged"])}\n'
     ).encode()
 
-    old_index = PACK / "index.toml"
+    expected_paths = {relative: output_path(relative) for relative in content}
+    if len({relative.casefold() for relative in content}) != len(content):
+        raise ValueError("Snapshot has paths that differ only by letter case")
+    old_index = expected_paths["index.toml"]
     if old_index.is_file():
         prior = tomllib.loads(old_index.read_text(encoding="utf-8"))
         for entry in prior["files"]:
             relative = entry["file"]
-            stale = PACK / relative
-            if relative not in content and stale.is_file() and stale.resolve().is_relative_to(PACK):
+            stale = output_path(relative)
+            if relative not in content and stale.is_file():
                 if check:
                     raise ValueError(f"Remove stale generated file: {relative}")
                 if digest(stale) != entry["hash"]:
@@ -277,7 +366,7 @@ def write_pack(instance, version, check):
                 stale.unlink()
 
     for relative, data in content.items():
-        path = PACK / relative
+        path = expected_paths[relative]
         if path.is_file() and path.read_bytes() == data:
             continue
         if check:
@@ -293,14 +382,16 @@ def main():
     default_instance = appdata / "ElyPrismLauncher/instances/1.21.1" if appdata else None
     parser.add_argument("--instance", type=Path, default=default_instance,
                         help="Prism instance directory containing mmc-pack.json")
-    parser.add_argument("--version", default="0.2.0", help="Packwiz version label")
+    parser.add_argument("--version", default="0.3.0", help="Packwiz version label")
+    parser.add_argument("--metadata", type=Path, default=ROOT / "tools/packwiz-pins",
+                        help="Directory with extra pinned .pw.toml files under mods, resourcepacks or shaderpacks")
     parser.add_argument("--check", action="store_true", help="Check the snapshot without writing")
     args = parser.parse_args()
     if args.instance is None:
         parser.error("--instance is required when APPDATA is unavailable")
     try:
-        write_pack(args.instance, args.version, args.check)
-    except (OSError, KeyError, ValueError) as error:
+        write_pack(args.instance, args.version, args.metadata, args.check)
+    except (OSError, KeyError, TypeError, ValueError) as error:
         sys.exit(f"Pack snapshot failed: {error}")
 
 
