@@ -25,8 +25,9 @@ git status --short
 git diff --stat
 git add -- modpack
 git commit -m "Update Winter Island modpack"
+git push
 ```
 
 В [списке файлов](modpack/files.lock.json) указаны точные имена, SHA-256, источники и состояние установленных архивов. Packwiz скачивает включённые сторонние моды, ресурспаки и шейдеры по закреплённым версиям. Полный состав профиля, включая отключённые моды, восстанавливается из локального ZIP.
 
-Для установки из Git используйте `modpack/pack.toml` с нужного тега в Packwiz Installer. Для снимка `v0.2.0` добавьте в `mods/` файл `bellknight-0.2.0-neoforge-1.21.1.jar` из локального ZIP. Текущие исходники Звонаря уже имеют версию 0.3.0. [Документация Packwiz Installer](https://packwiz.infra.link/tutorials/installing/packwiz-installer/)
+Для установки из Git используйте `modpack/pack.toml` с нужного тега в Packwiz Installer. Для снимка `v0.2.0` добавьте в `mods/` точный файл `bellknight-0.2.0-neoforge-1.21.1.jar` из релиза или локального ZIP. [Релиз Winter Island v0.2.0](https://github.com/Engeneer-man/winter-island-modpack/releases/tag/v0.2.0) · [Документация Packwiz Installer](https://packwiz.infra.link/tutorials/installing/packwiz-installer/)
